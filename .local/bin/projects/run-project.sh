@@ -39,7 +39,7 @@ fi
 
 # This runs everytime the script is called but it's purpose is to run the dc start on attach - there are no proper attach hooks for tmux
 # it doesn't matter that it runs after dc up -d
-tmux send-keys -t "$SESH":ssh-local "cd $COMPOSE_DIR && docker compose start && docker compose exec -it -u app $DOCKER_MAIN_CONTAINER_NAME zsh" C-m
+tmux send-keys -t "$SESH":ssh-local "cd $COMPOSE_DIR && docker compose start && docker compose exec -it -u $LOCAL_ZSH_USER $DOCKER_MAIN_CONTAINER_NAME $SHELL_PROGRAM" C-m
 tmux send-keys -t "$SESH":styles "cd $STYLES_DIR && $STYLES_CMD" C-m
 
 # if this is a knew tmux session then attach to it, if it already exists switch the session to this project
