@@ -116,6 +116,9 @@ vim.lsp.enable('vtsls')
 vim.lsp.enable('cssls')
 
 vim.lsp.config('tailwindcss', {
+    -- cap V8's heap at 1GB: the server spikes to ~3GB+ and triggered the kernel OOM killer
+    -- (which killed Chrome etc.). With a cap, Node aborts the server itself first; :LspRestart to recover.
+    cmd_env = { NODE_OPTIONS = "--max-old-space-size=1024" },
     capabilities = {
         workspace = {
             didChangeWatchedFiles = {
@@ -236,4 +239,6 @@ vim.lsp.enable('jsonls')
 
 vim.lsp.enable('docker_compose_language_service')
 
-vim.lsp.enable('laravel_ls')
+vim.lsp.enable('codebook')
+
+-- vim.lsp.enable('laravel_ls')
