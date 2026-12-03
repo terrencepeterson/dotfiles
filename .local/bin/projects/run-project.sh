@@ -16,11 +16,16 @@ if [ $? != 0 ]; then
 
     tmux new-window -t "$SESH" -n "cmd"
     tmux send-keys -t "$SESH":cmd "cd $PROJECT_DIR" C-m
-    tmux send-keys -t "$SESH":cmd "site -e d $ALIAS" C-m
-    tmux send-keys -t "$SESH":cmd "site -e d -a $ALIAS" C-m
+    sleep 0.2
+    tmux send-keys -t "$SESH":cmd "ff-${ALIAS}-d" C-m
+    sleep 0.2
+    tmux send-keys -t "$SESH":cmd "ff-${ALIAS}-a-d" C-m
+    sleep 0.2
     tmux send-keys -t "$SESH":cmd "ff-clock" C-m
+    sleep 0.2
     tmux send-keys -t "$SESH":cmd "ff-taskm" C-m
-    tmux send-keys -t "$SESH":cmd "site -r $ALIAS" C-m
+    sleep 0.2
+    tmux send-keys -t "$SESH":cmd "ff-${ALIAS}-r" C-m
     tmux send-keys -t "$SESH":cmd C-l
 
     tmux new-window -t "$SESH" -n "ssh-staging"
