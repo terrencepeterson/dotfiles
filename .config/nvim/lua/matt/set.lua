@@ -43,7 +43,7 @@ vim.opt.splitbelow = false
 -- vim.opt.statusline = 0
 vim.opt.laststatus = 0
 
-vim.lsp.set_log_level("error")
+vim.lsp.log.set_level("error")
 
 vim.opt.guicursor = {
     "n-v-c:block-White/lCursor-blinkon100-blinkoff100",
