@@ -1,24 +1,25 @@
-return {{
+return { {
     "nvim-treesitter/nvim-treesitter",
+    branch = "main",
+    lazy = false,
     build = ":TSUpdate",
     config = function()
-        require('nvim-treesitter.configs').setup {
-              -- A list of parser names, or "all" (the listed parsers MUST always be installed)
-              ensure_installed = { "c", "lua", "vim", "javascript", "html", "css", "vue", "vimdoc", "typescript", "tsx", "php", "query" },
+        require("nvim-treesitter").install({
+            "c", "lua", "vim", "vimdoc", "query", "javascript", "typescript", "tsx",
+            "html", "css", "scss", "vue", "php", "php_only", "phpdoc", "json", "xml", "yaml",
+            "dockerfile", "bash", "markdown", "markdown_inline", "sql", "twig", "nginx", "toml", "ini",
+            "liquid",
+            -- git
+            "gitcommit", "git_rebase", "git_config", "gitignore", "gitattributes", "diff",
+        })
 
-              -- Install parsers synchronously (only applied to `ensure_installed`)
-              sync_install = false,
-
-              -- Automatically install missing parsers when entering buffer
-              -- Recommendation: set to false if you don't have `tree-sitter` CLI installed locally
-              auto_install = true,
-
-              indent = true,
-
-              highlight = {
-                    enable = true,
-                    additional_vim_regex_highlighting = false,
-              },
-    }
-    end
- }}
+        -- main doesn't turn on highlighting/indent for you
+        vim.api.nvim_create_autocmd("FileType", {
+            callback = function(args)
+                if pcall(vim.treesitter.start, args.buf) then
+                    vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+                end
+            end,
+        })
+    end,
+} }
